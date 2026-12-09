@@ -4,7 +4,7 @@ Each entry: the prompt, the constraints given (schema, leakage boundaries, assum
 Requirement: 4 to 6 entries, at least 1 per student.
 
 <!-- TODO Maxime: add at least one prompt -->
-<!-- TODO Lloris: add at least one prompt -->
+<!-- TODO Lauris: add at least one prompt -->
 
 ## Step 3
 
