@@ -45,25 +45,6 @@ Note: the prompt fixes a role, a goal and an order of tasks, but leaves the leak
 
 Author: Maël
 
-Prompt (verbatim): « réalise le step3 stp »
-
-Context given to the model: Step 2 notebook with outputs, Week 1 report, project guidelines and governance brief; the dataset was added in a follow-up message. The guidelines carried the Step 3 checklist (limitations of v0.1, advanced course algorithms, learning/testing plan, ensembles, one out-of-syllabus model with a reference paper, comparison with the baseline).
-
-Constraints we checked in the output:
-same split (80/20, random_state=42) and same 5 folds as Step 2;
-preprocessing inside the Pipeline, refit on each training fold;
-nested CV for every tuned model (inner 3 folds to tune, outer 5 folds to score);
-TabNet early-stopping set taken from the training part of each fold, never from the validation fold;
-test set used once, model chosen on CV only;
-every number in the conclusion checked against the printed outputs, after re-running the notebook on our own machine.
-
-What we changed after review: see AI_AUDIT S3-1 to S3-6 (unsourced R² claim, biased mutual-information reference, unconstrained stacking weights, model selected on the test set, misread learning curve, zero-variance t-test).
-
-Note: the prompt gives no task, no constraint and no output format; all the specification sat in the attachments. The cost shows in the audit: six flaws had to be caught after the fact, and each one corresponds to a constraint a better prompt would have stated (leakage boundaries, sourcing rule, selection on CV only). The next prompt applies this.
-
-
-Author: Maël
-
 Prompt (verbatim): « Context: ML course project, regression on picking_time_seconds (Kaggle Logistics Warehouse, 2,563 training rows, 18 features, no detected signal). Cell 14 of notebooks/ML_Project.ipynb wraps pytorch-tabnet's TabNetRegressor in a scikit-learn estimator (TabNetSk) and evaluates it with 5-fold CV. Review this choice and this code: 1. Is TabNet a defensible out-of-syllabus choice for this dataset size? […] 2. Leakage: does any step (early stopping set, preprocessing, feature importances) use data from the validation fold? 3. Are the hyperparameters (n_d=n_a=8, n_steps=3, lambda_sparse=1e-3, patience=20) reasonable for 2,563 rows? […] 4. Is the wrapper compatible with sklearn's clone() rules? Answer point by point: verdict, line concerned, reason. Do not invent results. »
 
 Context given to the model: dataset size, number of features, the fact that no signal had been detected, the cell to review.
